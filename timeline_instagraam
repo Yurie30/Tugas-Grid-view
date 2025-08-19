@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart' show AppBar, BorderRadius, BoxFit, BuildContext, Card, Clip, Colors, Column, CrossAxisAlignment, EdgeInsets, Expanded, FontWeight, GridView, Icon, Icons, Image, MaterialApp, Padding, RoundedRectangleBorder, Row, Scaffold, SizedBox, SliverGridDelegateWithFixedCrossAxisCount, StatelessWidget, Text, TextOverflow, TextStyle, Widget, runApp;
+
+void main() {
+  runApp(const InstagramTimelineApp());
+}
+
+class InstagramTimelineApp extends StatelessWidget {
+  const InstagramTimelineApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: const TimelinePage(),
+    );
+  }
+}
+
+class TimelinePage extends StatelessWidget {
+  const TimelinePage({super.key});
+
+  // contoh data dummy
+  final List<Map<String, dynamic>> posts = const [
+    {
+      "image":
+          "https://picsum.photos/id/129/4910/3252", // bisa ganti dengan asset
+      "title": "Liburan Seru",
+      "icon": Icons.favorite
+    },
+    {
+      "image": "https://picsum.photos/id/835/5000/3333",
+      "title": "Makan Enak",
+      "icon": Icons.star
+    },
+    {
+      "image": "https://picsum.photos/id/204/5000/3333",
+      "title": "Pemandangan",
+      "icon": Icons.landscape
+    },
+    {
+      "image": "https://picsum.photos/id/349/3264/2176",
+      "title": "Selfie",
+      "icon": Icons.person
+    },
+    {
+      "image": "https://picsum.photos/id/431/5000/3334",
+      "title": "Kopi Dulu",
+      "icon": Icons.coffee
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Timeline Instagram"),
+        centerTitle: true,
+        backgroundColor: Colors.pinkAccent,
+      ),
+      body: GridView.builder(
+        padding: const EdgeInsets.all(8),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2, // 2 kolom (mirip IG)
+          crossAxisSpacing: 8,
+          mainAxisSpacing: 8,
+          childAspectRatio: 0.8, // tinggi item lebih panjang
+        ),
+        itemCount: posts.length,
+        itemBuilder: (context, index) {
+          final post = posts[index];
+          return Card(
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            clipBehavior: Clip.antiAlias,
+            elevation: 4,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: Image.network(
+                    post["image"],
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Row(
+                    children: [
+                      Icon(post["icon"], color: Colors.pink),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          post["title"],
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, fontSize: 14),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      )
+                    ],
+                  ),
+                )
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
